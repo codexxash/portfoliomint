@@ -5,6 +5,9 @@ import AboutSection from './components/AboutSection'
 import SkillsProjects from './components/SkillsProjects'
 
 const App = () => {
+
+  // Basics States
+
   const [formData, setFormData] = useState({
     name: 'Ashutosh Singh', about: 'Lorem ipsum dolor sit amet...',
     contact: '123456789', institution: 'Shoolini University',
@@ -13,15 +16,27 @@ const App = () => {
     role: 'Frontend Developer'
   })
 
+  // Skill State
+
   const [skills, setSkills] = useState([])
   const [skillInput, setSkillInput] = useState('')
+
+  // Project State
+
   const [projects, setProjects] = useState([])
   const [projectInput, setProjectInput] = useState({ title: '', description: '' })
+
+  // Experience State
+
   const [experience, setExperience] = useState([])
   const [experienceInput, setExperienceInput] = useState({ company: '', description: '' })
+
+  // Photo State
+
   const [photo, setPhoto] = useState(null)
 
   const handlePhoto = (e) => setPhoto(URL.createObjectURL(e.target.files[0]))
+
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value })
 
   const addSkill = () => { if (skillInput.trim() === '') return; setSkills([...skills, skillInput]); setSkillInput('') }
